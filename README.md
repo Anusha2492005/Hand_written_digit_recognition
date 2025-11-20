@@ -1,148 +1,85 @@
 
+# **MNIST Digit Classification – Machine Learning & CNN Models**
 
-# **MNIST Digit Classification – ML & Deep Learning Models**
-
-This project implements multiple machine learning and deep-learning models to classify handwritten digits from the **MNIST dataset**.
-It includes **Logistic Regression, Random Forest, KNN, and a CNN**, along with detailed evaluation metrics and comparison visualizations.
+This project focuses on classifying handwritten digits (0–9) from the **MNIST dataset** using a combination of traditional **Machine Learning models** and a **Convolutional Neural Network (CNN)**.
+It includes complete **data preprocessing**, **model training**, **visual evaluation**, **metric comparison**, and **Kaggle-style submission file generation**.
 
 ---
 
-## 📂 **Project Structure**
+## 📂 **Dataset Overview**
+
+The dataset contains grayscale images of handwritten digits, each originally sized **28×28 pixels** and flattened into **784 features**.
+
+### **Dataset Shapes (from execution output)**
 
 ```
-├── train.csv
-├── test.csv
-├── sample_submission.csv
-├── submission_cnn.csv
-├── mnist_classification.ipynb / .py
-└── README.md
+Full train dataset shape: (42000, 785)
+Test dataset shape:       (28000, 784)
+Sample submission shape:  (28000, 2)
+
+After train–validation split:
+Training set:   (33600, 784) (33600,)
+Validation set: (8400, 784)  (8400,)
 ```
 
----
-
-## 📘 **Description**
-
-This project loads and preprocesses MNIST digit images, trains multiple ML models, evaluates them using standard metrics, and builds a high-accuracy **Convolutional Neural Network (CNN)** for final predictions.
-
-The project includes:
-
-* Data loading, preprocessing, and normalization
-* Train/validation split
-* Training:
-
-  * Logistic Regression
-  * Random Forest
-  * K-Nearest Neighbors (KNN)
-  * Convolutional Neural Network (CNN)
-* Evaluation metrics:
-
-  * Accuracy
-  * Precision
-  * Recall
-  * F1-score
-* Bar charts for performance visualization
-* Comparison table of all models
-* Test predictions & submission file generation
+* **train.csv** → 784 pixel columns + 1 label
+* **test.csv** → 784 pixel columns
+* **sample_submission.csv** → Kaggle submission format
 
 ---
 
-## 📊 **Dataset Info**
+## 🛠️ **Project Workflow**
 
-| Dataset              | Shape        |
-| -------------------- | ------------ |
-| Train dataset        | (42000, 785) |
-| Test dataset         | (28000, 784) |
-| Sample submission    | (28000, 2)   |
-| Training set split   | (33600, 784) |
-| Validation set split | (8400, 784)  |
+### **1️⃣ Data Loading & Preprocessing**
 
----
+* Load all CSV files using pandas
+* Normalize pixel values by scaling from 0–255 to 0–1
+* Split training data into **80% training** and **20% validation**
 
-## 🚀 **Models Implemented**
+### **2️⃣ Machine Learning Models**
 
-### **1️⃣ Logistic Regression**
+The following models were trained and evaluated:
 
-* Multinomial logistic regression
-* Uses pixel-normalized features
-* Metrics visualized with bar plot
+#### ✔ Logistic Regression
 
-### **2️⃣ Random Forest Classifier**
+#### ✔ Random Forest Classifier
 
-* 100 estimators
-* Parallel training using `n_jobs=-1`
-* Metrics + bar plot
+#### ✔ K-Nearest Neighbors (KNN)
 
-### **3️⃣ K-Nearest Neighbors**
+For each model:
 
-* K=5
-* Distance-based classification
-* Metrics + bar plot
+* Training on normalized features
+* Prediction on validation set
+* Metrics computed:
 
-### **4️⃣ Convolutional Neural Network (CNN)**
+  * **Accuracy**
+  * **Precision (macro)**
+  * **Recall (macro)**
+  * **F1-score (macro)**
+* Bar chart visualization for performance
 
-Architecture:
+### **3️⃣ Deep Learning Model – Convolutional Neural Network (CNN)**
 
-* Conv2D → ReLU
-* MaxPooling
-* Conv2D → ReLU
-* MaxPooling
-* Dense layer with dropout
-* Output softmax (10 classes)
+A CNN is built using Keras with the following layers:
 
-Trained for 10 epochs, can be increased for better accuracy.
+* Conv2D + ReLU
+* MaxPooling2D
+* Conv2D + ReLU
+* MaxPooling2D
+* Flatten
+* Dense (128 units)
+* Dropout (0.5)
+* Output Dense layer (10 classes, softmax)
 
----
+Data reshaped into **28×28×1** format, and labels one-hot encoded.
 
-## 📈 **Evaluation Metrics**
+### **4️⃣ Model Comparison**
 
-Each model is evaluated using:
+All metrics for all models are combined into a single comparison table and a grouped bar chart.
 
-* **Accuracy**
-* **Precision (macro)**
-* **Recall (macro)**
-* **F1-score (macro)**
+### **5️⃣ Final Submission**
 
-A final comparison bar chart visualizes performance of all models together.
-
----
-
-## 📁 **Generated Output**
-
-* `submission_cnn.csv` — final Kaggle-format prediction file
-* Performance graphs for each model
-* Model comparison DataFrame printed in console
-
----
-
-## 🧪 **How to Run the Code**
-
-### **1️⃣ Install Dependencies**
-
-```bash
-pip install pandas scikit-learn matplotlib tensorflow
-```
-
-### **2️⃣ Place the dataset files**
-
-Put these files in your project folder:
-
-```
-train.csv
-test.csv
-sample_submission.csv
-```
-
-### **3️⃣ Run the script / notebook**
-
-```bash
-python mnist_classification.py
-```
-
-### **4️⃣ Output**
-
-* Metric scores displayed
-* Plots generated
-* CNN submission file saved as:
+The CNN predicts the labels for the **test set**, and a submission file is created:
 
 ```
 submission_cnn.csv
@@ -150,29 +87,76 @@ submission_cnn.csv
 
 ---
 
-## 📝 **Key Highlights**
+## 📊 **Evaluation Metrics**
 
-✔ Multiple models implemented for comparison
-✔ Fully reproducible code
-✔ Clean visualizations of performance metrics
-✔ CNN gives highest accuracy
-✔ Perfect for ML/DL beginners and MNIST competitions
+Each model is evaluated on:
 
----
+* **Accuracy**
+* **Precision (Macro Average)**
+* **Recall (Macro Average)**
+* **F1-score (Macro Average)**
 
-## 🤖 **Technologies Used**
-
-* Python
-* Pandas
-* Scikit-Learn
-* TensorFlow / Keras
-* NumPy
-* Matplotlib
+A combined graph visually compares the performance of all ML models and the CNN.
 
 ---
 
-## 📌 **Future Enhancements**
+## 📁 **Generated Files**
 
-* Data augmentation for CNN
-* Hyperparameter tuning (GridSearchCV, RandomSearch)
-* Advanced CNN architectures (LeNet-5, ResNet, CNN-RNN hybrid)
+| File                 | Description                               |
+| -------------------- | ----------------------------------------- |
+| `submission_cnn.csv` | Final Kaggle submission file              |
+| Model bar charts     | Visual comparison of metrics              |
+| CNN training history | Accuracy & loss displayed during training |
+
+---
+
+## 📦 **Installation & Requirements**
+
+### **Install Packages**
+
+```bash
+pip install pandas scikit-learn tensorflow matplotlib numpy
+```
+
+### **Dataset Placement**
+
+Make sure the following files are in the project directory:
+
+```
+train.csv
+test.csv
+sample_submission.csv
+```
+
+### **Run the Code**
+
+```bash
+python mnist_classification.py
+```
+
+---
+
+## 🚀 **Results Summary**
+
+* Traditional ML models perform well for basic classification.
+* The **CNN achieves the highest overall performance** due to its spatial understanding of image data.
+* CNN output is used to generate the final submission file.
+
+---
+
+## 🔮 **Future Enhancements**
+
+* Add **data augmentation** for improved CNN accuracy
+* Hyperparameter tuning (GridSearch, RandomSearch)
+* Try advanced architectures (LeNet-5, ResNet, DenseNet)
+* Implement early stopping & learning rate scheduling
+
+---
+
+
+
+## 📜 **License**
+
+This project is released under the **MIT License**.
+
+
